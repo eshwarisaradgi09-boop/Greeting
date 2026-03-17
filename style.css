@@ -1,0 +1,205 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at 50% 10%, #203a43, #0f2027 80%);
+    color: #ffffff;
+    overflow: hidden;
+    position: relative;
+    margin: 0;
+}
+
+#animation-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.card {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 3.5rem;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+label {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #f1f5f9;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+input {
+    width: 100%;
+    padding: 1.25rem;
+    font-size: 1.15rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input:focus {
+    border-color: #4facfe;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+    transform: scale(1.02);
+}
+
+button {
+    width: 100%;
+    padding: 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px -5px rgba(79, 172, 254, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 30px -10px rgba(79, 172, 254, 0.7);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: translateY(2px) scale(0.98);
+}
+
+#greetingOutput {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: transparent;
+    background: linear-gradient(to right, #ffffff, #a8cfee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    min-height: 2.5rem;
+    margin-top: 0.5rem;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+    word-break: break-word;
+}
+
+#greetingOutput.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 1. Confetti Animation */
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    top: -20px;
+    opacity: 0;
+    animation: fall linear forwards;
+    border-radius: 4px;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-20px) rotateZ(0deg) rotateY(0deg); opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) rotateZ(720deg) rotateY(720deg); opacity: 0; }
+}
+
+/* 2. Party Popper Animation */
+.popper-container {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    overflow: visible;
+}
+
+.popper-piece {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    bottom: 0;
+    left: 0;
+    transform-origin: center bottom;
+    animation: pop 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes pop {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* 3. Glowing Burst Animation */
+.glowing-burst {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10vw;
+    height: 10vw;
+    margin-left: -5vw;
+    margin-top: -5vw;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.1);
+    animation: burst 1.5s ease-out forwards;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+@keyframes burst {
+    0% { transform: scale(0.1); opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { transform: scale(30); opacity: 0; }
+}
